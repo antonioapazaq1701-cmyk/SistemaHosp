@@ -8,7 +8,7 @@ parser=argparse.ArgumentParser();parser.add_argument('--url');args=parser.parse_
 text=(site/'assets/data.js').read_text('utf-8')
 data=json.loads(text.removeprefix('window.PLAN_DATA = ').rstrip().removesuffix(';'))
 assert len(data['steps'])==12
-assert [s['status'] for s in data['steps']]==['Documentado']*11+['Pendiente']
+assert [s['status'] for s in data['steps']]==['Documentado']*12
 assert len(data['documents'])==37
 assert len(data['requirements'])==65
 assert sum(len(r['aceptacion']) for r in data['requirements'])==130

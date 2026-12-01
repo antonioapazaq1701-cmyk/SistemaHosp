@@ -14,7 +14,7 @@ Portal de lectura de la propuesta académica de un sistema hospitalario con asis
 - Búsqueda, filtros y criterios de aceptación desplegables.
 - Diseño adaptable a computadoras y teléfonos.
 
-P1–P11 están documentados para revisión académica. P10 contiene el prototipo WPF y los recorridos web y móvil con tema claro y oscuro. P11 propone 59 tablas y diez vistas ER editables. P12 debe consolidar la arquitectura híbrida, el ingreso por Medicina General, la sincronización y los criterios de cierre. La validación institucional y la construcción formal siguen pendientes.
+P1–P12 están documentados para revisión académica. P10 contiene el prototipo WPF y los recorridos web y móvil con tema claro y oscuro. P11 propone 59 tablas y diez vistas ER editables. P12 consolida los horarios y turnos, la arquitectura híbrida, el ingreso por Medicina General, la sincronización y las verificaciones previstas. La validación institucional y la construcción formal siguen pendientes.
 
 [Ver P10 y abrir los prototipos de Figma](https://antonioapazaq1701-cmyk.github.io/SistemaHosp/#paso-10)
 
