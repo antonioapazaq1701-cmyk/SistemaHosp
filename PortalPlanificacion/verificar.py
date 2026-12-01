@@ -8,16 +8,27 @@ parser=argparse.ArgumentParser();parser.add_argument('--url');args=parser.parse_
 text=(site/'assets/data.js').read_text('utf-8')
 data=json.loads(text.removeprefix('window.PLAN_DATA = ').rstrip().removesuffix(';'))
 assert len(data['steps'])==12
-assert [s['status'] for s in data['steps']]==['Documentado']*9+['Pendiente','Documentado','Pendiente']
-assert len(data['documents'])==35
+assert [s['status'] for s in data['steps']]==['Documentado']*11+['Pendiente']
+assert len(data['documents'])==37
 assert len(data['requirements'])==65
 assert sum(len(r['aceptacion']) for r in data['requirements'])==130
 assert sum(r['estado']=='Propuesto' for r in data['requirements'])==57
-assert len({d['id'] for d in data['documents']})==35
+assert len({d['id'] for d in data['documents']})==37
 assert all(r['resultado_prueba']=='No ejecutado' for r in data['requirements'])
 ids={d['id'] for d in data['documents']}
 assert all(i in ids for s in data['steps'] for i in s['documents'])
-assert all(not s['documents'] and not s['diagrams'] for s in [data['steps'][9],data['steps'][11]])
+assert data['steps'][9]['documents']==['p10-diseno-de-interfaz']
+assert data['steps'][11]['documents']==['p12-conciliacion-y-pendientes']
+assert all(not s['diagrams'] for s in (data['steps'][9],data['steps'][11]))
+prototype=data['steps'][9]['prototype']
+assert prototype['url'].startswith('https://www.figma.com/design/')
+assert len(prototype['flows'])==3 and all(f['url'].startswith('https://www.figma.com/proto/') for f in prototype['flows'])
+assert len(prototype['captures'])==6
+for capture in prototype['captures']:
+    path=capture['path']
+    assert re.fullmatch(r'capturas/p10/[a-z-]+\.webp',path),path
+    image=(site/path).read_bytes()
+    assert capture['title'] and image[:4]==b'RIFF' and image[8:12]==b'WEBP'
 assert len(data['steps'][8]['diagrams'])==6
 views=[d for s in data['steps'] for d in s['diagrams']]
 assert len(views)==56
@@ -31,6 +42,9 @@ assert len([v for k,v in data['sourceMap'].items() if '/_auxiliares/figuras/' in
 html=(site/'index.html').read_text('utf-8')
 assert not re.search(r'<(?:iframe|object|embed)\b|\bdownload\s*=',html)
 assert not list(site.rglob('*.docx')) and not list(site.rglob('*.drawio')) and not list(site.rglob('*.pdf')) and not list(site.rglob('*.zip'))
+assert not list(site.rglob('*.xlsx'))
+assert f"{data['stats']['documented']} de 12 pasos documentados" in html
+assert data['date'] in html
 for target in re.findall(r'data-doc="([^"]+)"',html): assert target in ids, target
 for href in re.findall(r'(?:src|href)="([^"]+)"',html):
     if not href.startswith(('#','https:')): assert (site/href).is_file(),href
@@ -61,7 +75,7 @@ if args.url:
                 if f.suffix in {'.js','.css','.html','.svg','.md','.json'}:
                     published=published.replace(b'\r\n',b'\n');expected=expected.replace(b'\r\n',b'\n')
                 assert hashlib.sha256(published).digest()==hashlib.sha256(expected).digest(),str(f)
-result={'documents':35,'diagrams':56,'requirements':65,'criteria':130,'originals_preserved':preserved,'original_binary_files_published':0,'file_download_buttons':0,'resources_http_verified':bool(args.url),'hospital_software_tests':0,'status':'conforme'}
+result={'documents':len(data['documents']),'diagrams':len(views),'figma_captures':len(prototype['captures']),'requirements':65,'criteria':130,'originals_preserved':preserved,'original_binary_files_published':0,'file_download_buttons':0,'resources_http_verified':bool(args.url),'hospital_software_tests':0,'status':'conforme'}
 result['indices_actualizados_con_respaldo']=updated_indices
 print(json.dumps(result,ensure_ascii=False))
 if local.exists():(local.parent/'verificacion.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),'utf-8')

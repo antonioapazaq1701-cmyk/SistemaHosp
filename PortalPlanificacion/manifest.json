@@ -386,6 +386,40 @@
     "sha256": "9e34b60e21e4c5de6ef517a28b94b6e01022dfaf5009b56c2ec6ec2f61e884db"
   },
   {
+    "source": "Planificación\\10_Diseño_de_interfaz_de_usuario\\Diseno_de_Interfaz.md",
+    "sha256": "8d54849af6c3994ee328129e931a4b6219ffafaab22bfdc67348a43b7cd545ef"
+  },
+  {
+    "source": "Planificación/10_Diseño_de_interfaz_de_usuario/Capturas_Figma/web-inicio-oscuro.webp",
+    "file": "capturas/p10/web-inicio-oscuro.webp",
+    "sha256": "b1c38070a45ae911dd8828cafe2243280c98d17a305451fc5023dc0b9d7da917"
+  },
+  {
+    "source": "Planificación/10_Diseño_de_interfaz_de_usuario/Capturas_Figma/web-cita-oscuro.webp",
+    "file": "capturas/p10/web-cita-oscuro.webp",
+    "sha256": "b64ea016f56e947c6745e4e2eff6807a9441d55a74fdd1e696e2aaa8754e80a7"
+  },
+  {
+    "source": "Planificación/10_Diseño_de_interfaz_de_usuario/Capturas_Figma/movil-inicio-oscuro.webp",
+    "file": "capturas/p10/movil-inicio-oscuro.webp",
+    "sha256": "d8878f37860a4e3e6b2c1808b7c97c0b47df3a280a96dce0f7b59c6db7484e6a"
+  },
+  {
+    "source": "Planificación/10_Diseño_de_interfaz_de_usuario/Capturas_Figma/movil-horario-oscuro.webp",
+    "file": "capturas/p10/movil-horario-oscuro.webp",
+    "sha256": "6a63e6c232d676279b5257ba3cc2bd198c9618838d5a90db199b1e929ea8d1e1"
+  },
+  {
+    "source": "Planificación/10_Diseño_de_interfaz_de_usuario/Capturas_Figma/wpf-acceso.webp",
+    "file": "capturas/p10/wpf-acceso.webp",
+    "sha256": "7489c7df42bb72e25d20700715bfdfd7407e75a2dd203c125c8635990ceabad2"
+  },
+  {
+    "source": "Planificación/10_Diseño_de_interfaz_de_usuario/Capturas_Figma/wpf-agenda.webp",
+    "file": "capturas/p10/wpf-agenda.webp",
+    "sha256": "bd7a58a080325f956b8628a0ab57c4979ae07c72f65e18168adeb94b4f61d7d9"
+  },
+  {
     "source": "Planificación\\11_Modelo_de_datos_y_diagrama_ER\\Modelo_de_Datos.docx",
     "sha256": "c380ef3a1c06cb08578d303fcb1ec5f4be021a697f0eaae2ddd23c3c2006f572"
   },
@@ -464,11 +498,15 @@
     "sha256": "204d4328c8b9e90095aa24df90f2f9d2a24110d6b275b1a1ac0ad2429a2e8923"
   },
   {
+    "source": "Planificación\\12_Documento_de_diseño_y_cierre\\Conciliacion_y_pendientes.md",
+    "sha256": "fc96e12d3421cbde2e1b3588de25c41bb534d37ecab9b4766cbf540099bc845b"
+  },
+  {
     "source": "Planificacion_Base_Sistema_Hospitalario.md",
-    "sha256": "6f28dfe4928f401fb06066b617bde65d6152703d5f50798b6ca46905abf01848"
+    "sha256": "b36bfe4276a960767397477ad893cdfe7b1cb68d286a395258c9c2dedaab1e12"
   },
   {
     "source": "Planificación/README.md",
-    "sha256": "b8714a720b8b1e207b372a320b7f234864664cd8d38db63d24430e1ebe69c1ab"
+    "sha256": "976d4042c27f6f8312acf3e339ed76e30a06cd05dccd154aba0a6ff337097762"
   }
 ]

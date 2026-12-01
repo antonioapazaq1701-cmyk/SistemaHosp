@@ -30,12 +30,24 @@ info = [
 ('El análisis integrado', 'Documento de análisis', '¿Cómo encaja todo lo analizado?', 'Consolidamos el problema, los actores, los procesos y los modelos en un documento para revisión y sustentación.', ['Documento Word de 46 páginas', 'Doce procesos y diez figuras UML', 'Trazabilidad de requisitos, casos y clases'], 'Los 130 criterios completos se conservan en la ERS del paso 5.'),
 ('Del análisis al diseño', 'Diagrama de clases de diseño', '¿Cómo se repartirán las responsabilidades del software?', 'Precisamos atributos, métodos, interfaces y servicios, manteniendo el alcance de los pasos anteriores.', ['23 pestañas nativas en Draw.io', '42 clases refinadas; 91 clasificadores únicos', 'Correspondencia análisis–diseño y decisiones'], 'Lenguaje, framework, base de datos y proveedor de IA se definirán en arquitectura.'),
 ('Arquitectura y capas', 'Arquitectura y capas del sistema', '¿Con qué tecnologías y estructura se construirá?', 'Definimos escritorio WPF, API y MySQL locales, portal MVC externo y sincronización con confirmación local.', ['Seis vistas de despliegue, capas y flujos', 'CC 03 y decisiones técnicas justificadas', 'Trazabilidad y 18 verificaciones previstas'], 'CC 03: ingreso por Medicina General, apartados de tres horas y página 503 tras dos horas sin respuesta. IA generativa sin acceso clínico; proveedor y pruebas pendientes.'),
-('Pantallas e interacción', 'Diseño de interfaz de usuario', '¿Cómo será la experiencia de cada usuario?', 'Diseñaremos navegación, pantallas, formularios y estados de uso para computadoras y celulares.', ['Mapa de navegación por roles', 'Wireframes y mockups', 'Guía visual y evaluación de uso'], 'Este portal muestra la planificación; no es el diseño de las pantallas del sistema hospitalario.'),
-('Los datos y sus relaciones', 'Modelo de datos y diagrama ER', '¿Cómo se organizarán los datos?', 'Organizamos 59 tablas propuestas en dos bases, con claves, relaciones e integridad para la arquitectura híbrida.', ['Diez vistas ER editables y diccionario de 419 atributos', '49 tablas locales y diez del portal; 98 FK sin cruzar bases', 'Trazabilidad de 42 clases y 18 verificaciones futuras'], 'P11 se adelantó dejando P10 pendiente. Sin SQL ni base creada; las pruebas del sistema siguen No ejecutadas.'),
-('Diseño y cierre', 'Documento de diseño y cierre', '¿Está la planificación lista para construir?', 'Integraremos los diseños y revisaremos los acuerdos necesarios para comenzar la implementación.', ['Documento de diseño consolidado', 'Trazabilidad y decisiones de cierre', 'Revisión de preparación para Construcción'], 'La etapa de Construcción comenzará cuando se cierre la planificación.')
+('Pantallas e interacción', 'Diseño de interfaz de usuario', '¿Cómo será la experiencia de cada usuario?', 'El prototipo reúne los recorridos universitarios en web y móvil y la estación interna WPF por rol.', ['Portal universitario con tema claro y oscuro', 'Estación interna y panel de contexto por rol', 'Estados de la cita y de desconexión'], 'Diseño documentado para revisión académica. La evaluación con participantes sigue pendiente.'),
+('Los datos y sus relaciones', 'Modelo de datos y diagrama ER', '¿Cómo se organizarán los datos?', 'Organizamos 59 tablas propuestas en dos bases, con claves, relaciones e integridad para la arquitectura híbrida.', ['Diez vistas ER editables y diccionario de 419 atributos', '49 tablas locales y diez del portal; 98 FK sin cruzar bases', 'Trazabilidad de 42 clases y 18 verificaciones futuras'], 'El modelo formal propone 59 tablas. El ensayo SQL ficticio amplía a 62 y se verificó en MariaDB 10.4.32. La integración hospitalaria sigue pendiente.'),
+('Diseño y cierre', 'Documento de diseño y cierre', '¿Qué falta para cerrar la planificación?', 'El registro preparatorio reúne las precisiones que deben consolidarse entre requisitos, pantallas, arquitectura y datos.', ['Documento de diseño consolidado', 'Trazabilidad y decisiones de cierre', 'Revisión de preparación para Construcción'], 'El horario vencido se rechaza y permite solicitar otra cita. El apartado de tres horas corresponde a un cupo futuro ocupado.')
 ]
-primary = ['Problema_justificacion_y_objetivos', 'Actores_y_levantamiento_de_requisitos', 'Catalogo_de_Requisitos_CR', 'Modelo_de_Casos_de_Uso', 'Especificacion_de_Requisitos_ERS', 'Modelo_de_Clases_de_Analisis', 'Documento_de_Analisis', 'Modelo_de_Clases_de_Diseno', 'Arquitectura_y_Capas', None, 'Modelo_de_Datos']
+primary = ['Problema_justificacion_y_objetivos', 'Actores_y_levantamiento_de_requisitos', 'Catalogo_de_Requisitos_CR', 'Modelo_de_Casos_de_Uso', 'Especificacion_de_Requisitos_ERS', 'Modelo_de_Clases_de_Analisis', 'Documento_de_Analisis', 'Modelo_de_Clases_de_Diseno', 'Arquitectura_y_Capas', 'Diseno_de_Interfaz', 'Modelo_de_Datos', 'Conciliacion_y_pendientes']
+figma_design = 'https://www.figma.com/design/hQe0A3MzhbAd0r8o3fvEpa/SistemaHosp?node-id=0-1'
+figma_proto = 'https://www.figma.com/proto/hQe0A3MzhbAd0r8o3fvEpa/SistemaHosp'
+capturas_p10 = [
+    ('web-inicio-oscuro', 'Inicio del portal web en modo oscuro'),
+    ('web-cita-oscuro', 'Selección de horario en el portal web'),
+    ('movil-inicio-oscuro', 'Inicio del portal móvil en modo oscuro'),
+    ('movil-horario-oscuro', 'Selección de horario en el portal móvil'),
+    ('wpf-acceso', 'Acceso del personal en escritorio WPF'),
+    ('wpf-agenda', 'Agenda y flujo de pacientes en escritorio WPF'),
+]
 descriptions = {
+'Diseno_de_Interfaz':'Recorridos y estados del portal web y móvil y de la estación WPF.',
+'Conciliacion_y_pendientes':'Precisiones vigentes y condiciones para consolidar el diseño.',
 'Problema_justificacion_y_objetivos':'Explica el problema, la justificación, los objetivos y los límites del proyecto.',
 'Evaluacion_y_actualizacion_IA':'Registra la incorporación del asistente y las condiciones de su uso.',
 'Guia_de_entrevista':'Preguntas para contrastar los supuestos con representantes del servicio médico.',
@@ -65,6 +77,8 @@ descriptions = {
 'README':'Guía del paso: entregables, estado, límites y forma de consulta.',
 }
 titles = {
+'Diseno_de_Interfaz':'Diseño de interfaz de usuario',
+'Conciliacion_y_pendientes':'Conciliación y pendientes de cierre',
 'Problema_justificacion_y_objetivos':'Problema, justificación y objetivos',
 'Actores_y_levantamiento_de_requisitos':'Actores y levantamiento de requisitos',
 'Catalogo_de_Requisitos_CR':'Catálogo de requisitos',
@@ -97,7 +111,7 @@ steps=[]; documents=[]; manifest=[]; source_map={}
 for i, meta in enumerate(info,1):
     folder=next(PLAN.glob(f'{i:02}_*'))
     step=dict(zip(['title','formal','question','description','items','note'],meta))
-    step.update(id=i, status='Documentado' if i<=9 or i==11 else 'Pendiente', group='Comprender' if i<=3 else 'Analizar' if i<=7 else 'Diseñar', folder=folder.name, documents=[], diagrams=[])
+    step.update(id=i, status='Documentado' if i<=11 else 'Pendiente', group='Comprender' if i<=3 else 'Analizar' if i<=7 else 'Diseñar', folder=folder.name, documents=[], diagrams=[])
     for file in sorted(folder.iterdir(),key=lambda f:(f.stem!=primary[i-1] if i<=len(primary) and primary[i-1] else True, f.name)):
         if not file.is_file() or file.suffix not in ['.md','.txt','.docx','.drawio']: continue
         doc_id=f'p{i:02}-{slug(file.stem)}'
@@ -121,6 +135,19 @@ for i, meta in enumerate(info,1):
             source_map[str(svg.relative_to(ROOT)).replace('\\','/')]=path
             source_map[str(svg.with_suffix('.png').relative_to(ROOT)).replace('\\','/')]=path
             manifest.append({'source':str(svg.relative_to(ROOT)), 'file':path,'sha256':hashlib.sha256(svg.read_bytes()).hexdigest()})
+    if i==10:
+        capturas=[]
+        for nombre, titulo in capturas_p10:
+            imagen=folder/'Capturas_Figma'/f'{nombre}.webp'
+            ruta=copy(imagen, f'capturas/p10/{imagen.name}')
+            capturas.append({'title':titulo, 'path':ruta})
+            manifest.append({'source':imagen.relative_to(ROOT).as_posix(), 'file':ruta, 'sha256':hashlib.sha256(imagen.read_bytes()).hexdigest()})
+        step['prototype']={
+            'url':figma_design,
+            'flows':[{'title':titulo,'url':f'{figma_proto}?node-id={nodo}&scaling=scale-down'}
+                     for titulo,nodo in [('Portal web','41-106'),('Portal móvil','41-120'),('Escritorio WPF','91-971')]],
+            'captures':capturas,
+        }
     steps.append(step)
 
 for name, title, desc in [('Planificacion_Base_Sistema_Hospitalario.md','Plan general del proyecto','Ruta de trabajo, alcance y criterios para pasar a Construcción.'), ('Planificación/README.md','Índice de la planificación','Estado y entregables de cada paso documentado.')]:
@@ -133,7 +160,7 @@ for i in range(1,11):
     source_map[f'Planificación/{steps[6]["folder"]}/_auxiliares/figuras/D{i:02}.png']=f'diagramas/p06/D{i:02}.svg'
 
 ers=json.loads(next(PLAN.glob('05*/_auxiliares/ers.json')).read_text('utf-8'))
-data={'date':'28 de octubre de 2026','steps':steps,'documents':documents,'requirements':ers['requisitos'],'decisions':ers['decisiones'],'sourceMap':source_map,'stats':{'steps':12,'documented':sum(s['status']=='Documentado' for s in steps),'requirements':len(ers['requisitos']),'criteria':sum(len(r['aceptacion']) for r in ers['requisitos']),'cases':len(ers['casos']),'views':sum(len(s['diagrams']) for s in steps)}}
+data={'date':'1 de diciembre de 2026','steps':steps,'documents':documents,'requirements':ers['requisitos'],'decisions':ers['decisiones'],'sourceMap':source_map,'stats':{'steps':12,'documented':sum(s['status']=='Documentado' for s in steps),'requirements':len(ers['requisitos']),'criteria':sum(len(r['aceptacion']) for r in ers['requisitos']),'cases':len(ers['casos']),'views':sum(len(s['diagrams']) for s in steps)}}
 (OUT/'assets/data.js').write_text('window.PLAN_DATA = '+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+';\n','utf-8')
 (OUT/'.nojekyll').touch()
 (ROOT/'PortalPlanificacion/manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),'utf-8')

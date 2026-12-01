@@ -21,12 +21,18 @@ function docRow(doc, inLibrary=false) {
 function diagramTile(d, inLibrary=false) {
   return `<button class="diagram-tile" data-diagram="${d.id}" aria-label="Ampliar ${esc(d.title)}${inLibrary?`, paso ${d.step}`:''}"><img src="${d.path}" loading="lazy" alt="Vista de ${esc(d.title)}" width="320" height="190"><span>${inLibrary?`<small class="doc-step">Paso ${String(d.step).padStart(2,'0')}</small>`:''}${esc(d.title)}</span></button>`;
 }
+function prototypeSection(prototype) {
+  const flows = prototype.flows.map(flow => `<a href="${esc(flow.url)}" target="_blank" rel="noopener noreferrer">${esc(flow.title)}</a>`).join('');
+  const captures = prototype.captures.map(({title, path}) => `<figure><a href="${esc(path)}" target="_blank" rel="noopener" aria-label="Ampliar ${esc(title)}"><img src="${esc(path)}" alt="${esc(title)}" loading="lazy"></a><figcaption>${esc(title)}</figcaption></figure>`).join('');
+  return `<section class="prototype" aria-labelledby="prototype-title"><h4 id="prototype-title">Prototipos de SistemaHosp</h4><div class="prototype-links"><a class="button primary" href="${esc(prototype.url)}" target="_blank" rel="noopener noreferrer">Abrir proyecto en Figma <span aria-hidden="true">↗</span></a><nav aria-label="Recorridos en Figma">${flows}</nav></div><div class="prototype-captures">${captures}</div></section>`;
+}
 function renderStep(id) {
   const s = D.steps.find(s=>s.id===Number(id)); if(!s) return;
   currentStep=s.id; stepTab='documents';
   $$('.step-button').forEach(b=>b.setAttribute('aria-current',Number(b.dataset.step)===s.id?'step':'false'));
   $('#mobile-step').value=s.id;
   $('#step-panel').innerHTML=`<div class="step-top"><span class="step-number">Paso ${String(s.id).padStart(2,'0')} de 12 · ${s.group}</span><span class="badge ${s.status!=='Documentado'?'pending':''}">${s.status}</span></div><h3>${esc(s.formal)}</h3><p class="step-question">${esc(s.question)}</p><p class="step-description">${esc(s.description)}</p><p class="deliverables-title">${s.status==='Documentado'?'Qué se ha preparado':'Qué se preparará'}</p><ul class="step-points">${s.items.map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p class="step-note">${esc(s.note)}</p>${s.documents.length?`<div class="step-tabs" role="tablist" aria-label="Entregables del paso ${s.id}"><button role="tab" aria-selected="true" id="step-doc-tab" aria-controls="step-deliverables" data-step-tab="documents">Lectura <span>(${s.documents.length})</span></button>${s.diagrams.length?`<button role="tab" tabindex="-1" aria-selected="false" id="step-diagram-tab" aria-controls="step-deliverables" data-step-tab="diagrams">Diagramas <span>(${s.diagrams.length})</span></button>`:''}</div><div id="step-deliverables" role="tabpanel" aria-labelledby="step-doc-tab"></div>`:`<div class="pending-placeholder"><span aria-hidden="true">○</span><p>Este paso aún no tiene entregables.<br>Su contenido se incorporará al completar la planificación correspondiente.</p></div>`}`;
+  if(s.prototype) $('#step-panel .step-note').insertAdjacentHTML('afterend',prototypeSection(s.prototype));
   renderStepContent();
 }
 function renderStepContent() {
@@ -42,7 +48,7 @@ function changeLibrary(kind) {
   $('#library-results').setAttribute('aria-labelledby',`tab-${kind}`);
   const req=kind==='requirements';
   $('label[for="filter"]').textContent=req?'Filtrar por módulo':'Filtrar por paso';
-  const opts=req?[...new Set(D.requirements.map(r=>r.modulo))].map(m=>({value:m,label:m})):D.steps.filter(s=>kind!=='diagrams'||s.diagrams.length).filter(s=>s.status==='Documentado').map(s=>({value:s.id,label:`Paso ${String(s.id).padStart(2,'0')} · ${s.title}`}));
+  const opts=req?[...new Set(D.requirements.map(r=>r.modulo))].map(m=>({value:m,label:m})):D.steps.filter(s=>kind==='diagrams'?s.diagrams.length:s.documents.length).map(s=>({value:s.id,label:`Paso ${String(s.id).padStart(2,'0')} · ${s.title}`}));
   $('#filter').innerHTML=`<option value="">${req?'Todos los módulos':'Todos los pasos'}</option>`+opts.map(o=>`<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
   $('#req-state').hidden=!req;$('#req-state-label').hidden=!req;
   renderLibrary();
