@@ -1,6 +1,6 @@
 # SistemaHosp · Planificación UNA Puno
 
-Portal de lectura de la propuesta académica de un sistema hospitalario con asistente de IA. Reúne 37 documentos de lectura, 56 diagramas, seis capturas de Figma y un explorador de 65 requisitos en los 12 pasos de la planificación.
+Portal de lectura de la propuesta académica de un sistema hospitalario con asistente de IA. Reúne 38 documentos de lectura, 56 diagramas, seis capturas de Figma y un explorador de 65 requisitos en los 12 pasos de la planificación.
 
 **Sitio:** https://antonioapazaq1701-cmyk.github.io/SistemaHosp/
 
@@ -14,7 +14,9 @@ Portal de lectura de la propuesta académica de un sistema hospitalario con asis
 - Búsqueda, filtros y criterios de aceptación desplegables.
 - Diseño adaptable a computadoras y teléfonos.
 
-P1–P12 están documentados para revisión académica. P10 contiene el prototipo WPF y los recorridos web y móvil con tema claro y oscuro. P11 propone 59 tablas y diez vistas ER editables. P12 consolida los horarios y turnos, la arquitectura híbrida, el ingreso por Medicina General, la sincronización y las verificaciones previstas. La validación institucional y la construcción formal siguen pendientes.
+La planificación reúne el prototipo WPF y los recorridos web y móvil, un modelo de 59 tablas con diez vistas editables y el Documento de Diseño consolidado. El cierre documental del 4 de diciembre habilita la programación de Medicina General. La etapa C1–C13 del Plan general define dependencias, entregables y aceptación. La prueba integrada y la evaluación con participantes pertenecen a C10.
+
+[Consultar el portal académico](https://antonioapazaq1701-cmyk.github.io/SistemaHosp/) · [Guion de aceptación del piloto](Construcci%C3%B3n/Piloto/Verificacion.md)
 
 [Ver P10 y abrir los prototipos de Figma](https://antonioapazaq1701-cmyk.github.io/SistemaHosp/#paso-10)
 
@@ -23,6 +25,10 @@ P1–P12 están documentados para revisión académica. P10 contiene el prototip
 La demostración permite iniciar sesión en esta computadora con un código o correo del padrón de cada instalación. Usa una instancia dedicada de MariaDB y funciona en `127.0.0.1`. El repositorio incluye el importador, el esquema y el inicio de sesión de demostración. El padrón, los hashes y la configuración de cada instalación permanecen en sus archivos locales.
 
 [Preparar el acceso local](Construcci%C3%B3n/AccesoLocal/README.md)
+
+## Entorno de desarrollo
+
+La configuración de .NET y MySQL para Windows se documenta en la copia local de desarrollo, en `Construcción/Entorno/README.md`.
 
 ## Equipo
 

@@ -3,7 +3,7 @@
 El sitio publicado vive en `../docs`. La carpeta original `../Planificación` queda local e intacta; los pasos académicos continúan allí.
 
 1. Completar o corregir las fuentes del paso correspondiente mediante el proceso académico habitual.
-2. Revisar los estados y descripciones de `preparar.py` al incorporar entregables. P1–P12 están documentados para revisión académica. P12 contiene las decisiones consolidadas y sus verificaciones previstas.
+2. Revisar los estados y descripciones de `preparar.py` al incorporar entregables. P1–P12 están documentados para revisión académica. P12 contiene las siete resoluciones DEF y las reglas para iniciar Construcción. Los estados de los requisitos de P3–P5 se presentan según su edición histórica.
 3. Ejecutar `python PortalPlanificacion/preparar.py` desde la raíz local que contiene las fuentes.
 4. Ejecutar `python PortalPlanificacion/verificar.py`.
 5. Revisar en el navegador el contenido modificado, escritorio y móvil; subir solamente el portal y sus herramientas públicas.

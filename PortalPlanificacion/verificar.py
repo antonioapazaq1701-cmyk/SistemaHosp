@@ -9,13 +9,19 @@ text=(site/'assets/data.js').read_text('utf-8')
 data=json.loads(text.removeprefix('window.PLAN_DATA = ').rstrip().removesuffix(';'))
 assert len(data['steps'])==12
 assert [s['status'] for s in data['steps']]==['Documentado']*12
-assert len(data['documents'])==37
+assert len(data['documents'])==38
 assert len(data['requirements'])==65
 assert sum(len(r['aceptacion']) for r in data['requirements'])==130
 assert sum(r['estado']=='Propuesto' for r in data['requirements'])==57
-assert len({d['id'] for d in data['documents']})==37
+assert len({d['id'] for d in data['documents']})==38
 assert all(r['resultado_prueba']=='No ejecutado' for r in data['requirements'])
 ids={d['id'] for d in data['documents']}
+piloto=next(d for d in data['documents'] if d['id']=='piloto-medicina-general')
+assert len(re.findall(r'^\| MG-\d{2}', piloto['markdown'], re.M))==8
+assert 'Último cupo y pérdida de respuesta' in piloto['markdown']
+plan=next(d for d in data['documents'] if d['id']=='plan-general')
+assert re.findall(r'^## C(\d+)\.', plan['markdown'],re.M)==[str(i) for i in range(1,14)]
+
 assert all(i in ids for s in data['steps'] for i in s['documents'])
 assert data['steps'][9]['documents']==['p10-diseno-de-interfaz']
 assert data['steps'][11]['documents']==['p12-conciliacion-y-pendientes']

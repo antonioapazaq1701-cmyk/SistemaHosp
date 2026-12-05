@@ -23,16 +23,16 @@ def copy(src, target):
 info = [
 ('El problema y la propuesta', 'Investigación del problema y delimitación', '¿Qué queremos mejorar y por qué?', 'Definimos una propuesta académica para organizar pacientes, citas y seguimiento en el contexto universitario.', ['Problema, justificación y objetivos', 'Alcance y exclusiones del prototipo', 'Supuestos, entrevista e incorporación de IA'], 'El contexto del hospital requiere entrevista y validación institucional.'),
 ('Personas y necesidades', 'Obtención de requisitos y actores', '¿Quién utilizará el sistema?', 'Identificamos a los usuarios, sus responsabilidades y las reglas que guían la atención simulada.', ['Actores y permisos propuestos', 'Diez necesidades y veinticinco reglas', 'Cuestionario académico y cambios de alcance'], 'El cuestionario del equipo no equivale a una entrevista oficial aplicada.'),
-('Lo que debe cumplir', 'Catálogo de requisitos', '¿Qué hará el sistema y cómo se comprobará?', 'Convertimos las necesidades en requisitos con códigos, prioridades y criterios que luego podrán verificarse.', ['49 requisitos funcionales y 16 de calidad', '130 criterios de aceptación', 'Origen y dependencias de cada requisito'], '57 requisitos propuestos y ocho pendientes de aclaración; no son funciones implementadas.'),
-('Recorridos de los usuarios', 'Modelo de casos de uso', '¿Cómo se relaciona cada persona con el sistema?', 'Describimos las acciones de los usuarios y sus caminos normales, alternativos y excepcionales.', ['36 casos de uso documentados', 'Siete vistas UML editables', 'Relación entre casos y requisitos'], '32 casos propuestos y cuatro pendientes de aclaración.'),
+('Lo que debe cumplir', 'Catálogo de requisitos', '¿Qué hará el sistema y cómo se comprobará?', 'Convertimos las necesidades en requisitos con códigos, prioridades y criterios que luego podrán verificarse.', ['49 requisitos funcionales y 16 de calidad', '130 criterios de aceptación', 'Origen y dependencias de cada requisito'], 'P3 registró 57 requisitos propuestos y ocho por aclarar. P12 fija el tratamiento de esos ocho para el piloto.'),
+('Recorridos de los usuarios', 'Modelo de casos de uso', '¿Cómo se relaciona cada persona con el sistema?', 'Describimos las acciones de los usuarios y sus caminos normales, alternativos y excepcionales.', ['36 casos de uso documentados', 'Siete vistas UML editables', 'Relación entre casos y requisitos'], 'P4 registró 32 casos propuestos y cuatro por aclarar. P12 delimita su aplicación.'),
 ('Las reglas en detalle', 'Especificación de requisitos de software', '¿Qué condiciones debe respetar cada función?', 'Reunimos la especificación del sistema, sus restricciones y las condiciones para evaluar su funcionamiento.', ['ERS con 65 requisitos y 130 criterios', 'Matriz de trazabilidad y verificaciones previstas', 'Decisiones pendientes y guía de sustentación'], 'Las 65 verificaciones y los 16 escenarios históricos de IA son futuros, no pruebas ejecutadas.'),
 ('Los conceptos del sistema', 'Diagrama de clases de análisis', '¿Qué información y relaciones necesitamos entender?', 'Representamos los conceptos del hospital y sus relaciones antes de elegir tablas o tecnologías.', ['42 clases conceptuales', '57 asociaciones y ocho dependencias', 'Diez vistas temáticas en Draw.io'], 'Las clases conceptuales todavía no son tablas de una base de datos.'),
 ('El análisis integrado', 'Documento de análisis', '¿Cómo encaja todo lo analizado?', 'Consolidamos el problema, los actores, los procesos y los modelos en un documento para revisión y sustentación.', ['Documento Word de 46 páginas', 'Doce procesos y diez figuras UML', 'Trazabilidad de requisitos, casos y clases'], 'Los 130 criterios completos se conservan en la ERS del paso 5.'),
-('Del análisis al diseño', 'Diagrama de clases de diseño', '¿Cómo se repartirán las responsabilidades del software?', 'Precisamos atributos, métodos, interfaces y servicios, manteniendo el alcance de los pasos anteriores.', ['23 pestañas nativas en Draw.io', '42 clases refinadas; 91 clasificadores únicos', 'Correspondencia análisis–diseño y decisiones'], 'Lenguaje, framework, base de datos y proveedor de IA se definirán en arquitectura.'),
-('Arquitectura y capas', 'Arquitectura y capas del sistema', '¿Con qué tecnologías y estructura se construirá?', 'Definimos escritorio WPF, API y MySQL locales, portal MVC externo y sincronización con confirmación local.', ['Seis vistas de despliegue, capas y flujos', 'CC 03 y decisiones técnicas justificadas', 'Trazabilidad y 18 verificaciones previstas'], 'CC 03: ingreso por Medicina General, apartados de tres horas y página 503 tras dos horas sin respuesta. IA generativa sin acceso clínico; proveedor y pruebas pendientes.'),
+('Del análisis al diseño', 'Diagrama de clases de diseño', '¿Cómo se repartirán las responsabilidades del software?', 'Precisamos atributos, métodos, interfaces y servicios, manteniendo el alcance de los pasos anteriores.', ['23 pestañas nativas en Draw.io', '42 clases refinadas; 91 clasificadores únicos', 'Correspondencia análisis–diseño y decisiones'], 'P9 define la arquitectura y P12 fija el alcance simulado de Lawrie.'),
+('Arquitectura y capas', 'Arquitectura y capas del sistema', '¿Con qué tecnologías y estructura se construirá?', 'Definimos escritorio WPF, API y MySQL locales, portal MVC externo y sincronización con confirmación local.', ['Seis vistas de despliegue, capas y flujos', 'CC 03 y decisiones técnicas justificadas', 'Trazabilidad y 18 verificaciones previstas'], 'Medicina General es la única reserva pública. P12 distingue vencimiento y ocupación futura, y limita Lawrie al simulador local.'),
 ('Pantallas e interacción', 'Diseño de interfaz de usuario', '¿Cómo será la experiencia de cada usuario?', 'El prototipo reúne los recorridos universitarios en web y móvil y la estación interna WPF por rol.', ['Portal universitario con tema claro y oscuro', 'Estación interna y panel de contexto por rol', 'Estados de la cita y de desconexión'], 'Diseño documentado para revisión académica. La evaluación con participantes sigue pendiente.'),
 ('Los datos y sus relaciones', 'Modelo de datos y diagrama ER', '¿Cómo se organizarán los datos?', 'Organizamos 59 tablas propuestas en dos bases, con claves, relaciones e integridad para la arquitectura híbrida.', ['Diez vistas ER editables y diccionario de 419 atributos', '49 tablas locales y diez del portal; 98 FK sin cruzar bases', 'Trazabilidad de 42 clases y 18 verificaciones futuras'], 'El modelo formal propone 59 tablas. El ensayo SQL ficticio amplía a 62 y se verificó en MariaDB 10.4.32. La integración hospitalaria sigue pendiente.'),
-('Diseño y cierre', 'Documento de diseño y cierre', '¿Qué reglas rigen el prototipo y cómo se comprobarán?', 'P12 consolida el horario, los turnos y las reglas de citas, identidad, sincronización y datos para el prototipo.', ['Documento de diseño consolidado', 'Trazabilidad y decisiones de cierre', 'Revisión de preparación para Construcción'], 'Diseño consolidado para revisión académica. La evaluación con participantes y las pruebas integradas siguen previstas.')
+('Diseño y cierre', 'Documento de diseño y cierre', '¿Qué reglas rigen el prototipo y cómo se comprobarán?', 'P12 consolida el horario, los turnos y las reglas de citas, identidad, sincronización y datos para el prototipo.', ['Documento de diseño consolidado', 'Trazabilidad y decisiones de cierre', 'Revisión de preparación para Construcción'], 'Diseño listo para programar Medicina General. C10 define las pruebas del piloto y la evaluación con participantes.')
 ]
 primary = ['Problema_justificacion_y_objetivos', 'Actores_y_levantamiento_de_requisitos', 'Catalogo_de_Requisitos_CR', 'Modelo_de_Casos_de_Uso', 'Especificacion_de_Requisitos_ERS', 'Modelo_de_Clases_de_Analisis', 'Documento_de_Analisis', 'Modelo_de_Clases_de_Diseno', 'Arquitectura_y_Capas', 'Diseno_de_Interfaz', 'Modelo_de_Datos', 'Conciliacion_y_pendientes']
 figma_design = 'https://www.figma.com/design/hQe0A3MzhbAd0r8o3fvEpa/SistemaHosp?node-id=0-1'
@@ -47,7 +47,7 @@ capturas_p10 = [
 ]
 descriptions = {
 'Diseno_de_Interfaz':'Recorridos y estados del portal web y móvil y de la estación WPF.',
-'Conciliacion_y_pendientes':'Precisiones vigentes y condiciones para consolidar el diseño.',
+'Conciliacion_y_pendientes':'Reglas de P12, siete decisiones DEF y criterios para comenzar Construcción.',
 'Problema_justificacion_y_objetivos':'Explica el problema, la justificación, los objetivos y los límites del proyecto.',
 'Evaluacion_y_actualizacion_IA':'Registra la incorporación del asistente y las condiciones de su uso.',
 'Guia_de_entrevista':'Preguntas para contrastar los supuestos con representantes del servicio médico.',
@@ -59,7 +59,7 @@ descriptions = {
 'Matriz_requisitos_casos_de_uso':'Permite seguir cada requisito hasta los casos de uso que lo desarrollan.',
 'Especificacion_de_Requisitos_ERS':'Especificación completa de requisitos, condiciones y restricciones.',
 'Matriz_de_trazabilidad_ERS':'Relaciona requisitos, criterios, casos y verificaciones futuras.',
-'Decisiones_pendientes_ERS':'Siete grupos de decisiones que todavía deben aclararse.',
+'Decisiones_pendientes_ERS':'Registro histórico de P5. La conciliación de P12 documenta la resolución para Construcción.',
 'Guia_de_sustentacion_CR_y_ERS':'Apoyo para explicar y sustentar el catálogo y la especificación.',
 'Modelo_de_Clases_de_Analisis':'Conceptos, atributos, responsabilidades y relaciones del dominio.',
 'Matriz_requisitos_casos_clases':'Recorrido desde cada requisito hasta sus casos y clases conceptuales.',
@@ -78,7 +78,7 @@ descriptions = {
 }
 titles = {
 'Diseno_de_Interfaz':'Diseño de interfaz de usuario',
-'Conciliacion_y_pendientes':'Conciliación y pendientes de cierre',
+'Conciliacion_y_pendientes':'Cierre documental y reglas vigentes',
 'Problema_justificacion_y_objetivos':'Problema, justificación y objetivos',
 'Actores_y_levantamiento_de_requisitos':'Actores y levantamiento de requisitos',
 'Catalogo_de_Requisitos_CR':'Catálogo de requisitos',
@@ -94,7 +94,7 @@ titles = {
 'Matriz_arquitectura_requisitos':'Matriz de arquitectura y verificaciones',
 'Evaluacion_y_actualizacion_IA':'Evaluación e incorporación de IA',
 'Guia_de_entrevista':'Guía de entrevista',
-'Decisiones_pendientes_ERS':'Decisiones pendientes',
+'Decisiones_pendientes_ERS':'Decisiones registradas en P5',
 'Guia_de_sustentacion_CR_y_ERS':'Guía de sustentación del CR y la ERS',
 'Matriz_de_trazabilidad_ERS':'Matriz de trazabilidad de la ERS',
 'Matriz_de_trazabilidad':'Matriz de trazabilidad',
@@ -150,8 +150,14 @@ for i, meta in enumerate(info,1):
         }
     steps.append(step)
 
-for name, title, desc in [('Planificacion_Base_Sistema_Hospitalario.md','Plan general del proyecto','Ruta de trabajo, alcance y criterios para pasar a Construcción.'), ('Planificación/README.md','Índice de la planificación','Estado y entregables de cada paso documentado.')]:
-    f=ROOT/name; doc_id='plan-general' if name.startswith('Planificacion') else 'indice'; source_map[name]=doc_id
+documentos_generales = [
+    ('plan-general', 'Planificacion_Base_Sistema_Hospitalario.md', 'Plan general del proyecto', 'Etapas de planificación y construcción, dependencias, entregables y criterios de aceptación.'),
+    ('indice', 'Planificación/README.md', 'Índice de la planificación', 'Estado y entregables de cada paso documentado.'),
+    ('piloto-medicina-general', 'Construcción/Piloto/Verificacion.md', 'Verificación del piloto de Medicina General', 'Recorrido de solicitud, confirmación, llegada, cierre y prueba de concurrencia para el último cupo.'),
+]
+for doc_id, name, title, desc in documentos_generales:
+    f = ROOT / name
+    source_map[name] = doc_id
     documents.append({'id':doc_id,'step':0,'title':title,'description':desc,'markdown':f.read_text('utf-8-sig'),'source':name,'primary':False})
     manifest.append({'source':name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()})
 
@@ -160,7 +166,7 @@ for i in range(1,11):
     source_map[f'Planificación/{steps[6]["folder"]}/_auxiliares/figuras/D{i:02}.png']=f'diagramas/p06/D{i:02}.svg'
 
 ers=json.loads(next(PLAN.glob('05*/_auxiliares/ers.json')).read_text('utf-8'))
-data={'date':'1 de diciembre de 2026','steps':steps,'documents':documents,'requirements':ers['requisitos'],'decisions':ers['decisiones'],'sourceMap':source_map,'stats':{'steps':12,'documented':sum(s['status']=='Documentado' for s in steps),'requirements':len(ers['requisitos']),'criteria':sum(len(r['aceptacion']) for r in ers['requisitos']),'cases':len(ers['casos']),'views':sum(len(s['diagrams']) for s in steps)}}
+data={'date':'4 de diciembre de 2026','steps':steps,'documents':documents,'requirements':ers['requisitos'],'decisions':ers['decisiones'],'sourceMap':source_map,'stats':{'steps':12,'documented':sum(s['status']=='Documentado' for s in steps),'requirements':len(ers['requisitos']),'criteria':sum(len(r['aceptacion']) for r in ers['requisitos']),'cases':len(ers['casos']),'views':sum(len(s['diagrams']) for s in steps)}}
 (OUT/'assets/data.js').write_text('window.PLAN_DATA = '+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+';\n','utf-8')
 (OUT/'.nojekyll').touch()
 (ROOT/'PortalPlanificacion/manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),'utf-8')

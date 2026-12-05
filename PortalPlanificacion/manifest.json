@@ -337,11 +337,11 @@
   },
   {
     "source": "Planificación\\09_Arquitectura_y_capas\\Arquitectura_y_Capas.md",
-    "sha256": "8f12c75d82708160fa4fd6ed5c34c5f301ed778a4bfd21208ecc13e83ce75729"
+    "sha256": "7398781a8e2b4a5e108029a226475cbd0e819dbe1ebb387c3e234d90d75a7b8b"
   },
   {
     "source": "Planificación\\09_Arquitectura_y_capas\\Control_de_cambios_CC03.md",
-    "sha256": "a62546308962baec422867c7e5ea0d001a9d4c563e4d30f685d2a9ac571366b9"
+    "sha256": "598d0d1e654964ad02900952e74144df1772eb442c28137ebeb799774003bdd1"
   },
   {
     "source": "Planificación\\09_Arquitectura_y_capas\\Decisiones_tecnicas.md",
@@ -387,7 +387,7 @@
   },
   {
     "source": "Planificación\\10_Diseño_de_interfaz_de_usuario\\Diseno_de_Interfaz.md",
-    "sha256": "15b0f04a485c892a6b5e9f567bbf87acfe12f76df39f22a53258dc6eb4913636"
+    "sha256": "277fd2974d01de091ec6d0145266bf5242202d6aece470cd4d013dbb1679e0b6"
   },
   {
     "source": "Planificación/10_Diseño_de_interfaz_de_usuario/Capturas_Figma/web-inicio-oscuro.webp",
@@ -499,14 +499,18 @@
   },
   {
     "source": "Planificación\\12_Documento_de_diseño_y_cierre\\Conciliacion_y_pendientes.md",
-    "sha256": "ec0ebe45c51e4fe38395c8791e3610f7a4ad69b6b33b05aefcb3389cae10e19c"
+    "sha256": "062b2c1f27f5ee8f08a6dfba88e426147bd5b1f36f9dfd3ee9456df6b268a4b8"
   },
   {
     "source": "Planificacion_Base_Sistema_Hospitalario.md",
-    "sha256": "ab19d62a0d341688fab09bd838f77c8fa32ebb3e4850ca305373f5cfa6dcc462"
+    "sha256": "cf5b00031833918d18caf37e7965545fe2460add4499235e05189b6650f5ee4b"
   },
   {
     "source": "Planificación/README.md",
-    "sha256": "f93058e06a25a43ee0ba48d95d7377eaf89e62c893516a98555183676af6b40d"
+    "sha256": "179ea068517fb1ffafbec48e3a6a5fb047cf00a3af15e1ce56c9d0a212b57c6f"
+  },
+  {
+    "source": "Construcción/Piloto/Verificacion.md",
+    "sha256": "b390f633f15a722a8e3fde6abac28de3a37bddcbe6cfd524ec064b984bd93004"
   }
 ]

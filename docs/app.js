@@ -54,7 +54,7 @@ function changeLibrary(kind) {
   renderLibrary();
 }
 function requirementRow(r) {
-  return `<details class="req-item"><summary><span class="req-code">${esc(r.codigo)}</span><span class="req-title">${esc(r.titulo)}</span><span class="badge ${r.estado!=='Propuesto'?'pending':''}">${r.estado==='Propuesto'?'Propuesto':'Pendiente'}</span></summary><div class="req-content"><p>${esc(r.descripcion)}</p><div class="req-meta">${esc(r.modulo)} · Prioridad ${esc(r.prioridad.toLowerCase())} · ${esc(r.tipo==='RF'?'Funcional':'No funcional')}</div><h4>Criterios de aceptación</h4><ul>${r.aceptacion.map(c=>`<li><strong>${esc(c.codigo)}</strong><br>${esc(c.texto)}</li>`).join('')}</ul>${r.pendiente?`<p><strong>Por aclarar:</strong> ${esc(r.pendiente)}</p>`:''}<p class="req-meta">Verificación ${esc(r.verificacion)}: ${esc(r.resultado_prueba)}.</p><button class="text-button" data-doc="p05-especificacion-de-requisitos-ers">Leer en la especificación completa</button></div></details>`;
+  return `<details class="req-item"><summary><span class="req-code">${esc(r.codigo)}</span><span class="req-title">${esc(r.titulo)}</span><span class="badge ${r.estado!=='Propuesto'?'pending':''}">${r.estado==='Propuesto'?'Propuesto':'Pendiente'}</span></summary><div class="req-content"><p>${esc(r.descripcion)}</p><div class="req-meta">${esc(r.modulo)} · Prioridad ${esc(r.prioridad.toLowerCase())} · ${esc(r.tipo==='RF'?'Funcional':'No funcional')}</div><h4>Criterios de aceptación</h4><ul>${r.aceptacion.map(c=>`<li><strong>${esc(c.codigo)}</strong><br>${esc(c.texto)}</li>`).join('')}</ul>${r.pendiente?`<p><strong>Registro histórico de P5.</strong> ${esc(r.pendiente)} <button class="text-button" data-doc="p12-conciliacion-y-pendientes">Consultar la resolución de P12</button></p>`:''}<p class="req-meta">Verificación ${esc(r.verificacion)}: ${esc(r.resultado_prueba)}.</p><button class="text-button" data-doc="p05-especificacion-de-requisitos-ers">Leer en la especificación completa</button></div></details>`;
 }
 function renderLibrary() {
   const query=norm($('#search').value.trim());const filter=$('#filter').value, state=$('#req-state').value;
@@ -101,7 +101,7 @@ function openReader(id) {
   $('#reader-title').textContent=doc.title;
   $('#reader-context').textContent=doc.step?`Paso ${String(doc.step).padStart(2,'0')} · Lectura del documento`:'Planificación · Documento general';
   const content=$('#reader-content');content.replaceChildren(safeHtml(doc));
-  const note=document.createElement('div');note.className='reading-note';note.textContent='Contenido académico para revisión. Los supuestos y decisiones pendientes conservan el estado indicado en cada documento.';content.prepend(note);
+  const note=document.createElement('div');note.className='reading-note';note.textContent='Contenido académico para revisión. Los estados originales corresponden a la fecha de cada documento. Para programar, aplica el cierre de P12.';content.prepend(note);
   $$('table',content).forEach(t=>{const box=document.createElement('div');box.className='table-scroll';box.tabIndex=0;box.setAttribute('aria-label','Tabla desplazable');t.replaceWith(box);box.append(t);});
   const headings=$$('h2,h3',content);headings.forEach((h,i)=>h.id=`reading-${i}`);
   $('#toc').innerHTML=headings.map((h,i)=>`<a href="#reading-${i}" class="${h.tagName==='H3'?'subheading':''}" data-heading="reading-${i}">${esc(h.textContent)}</a>`).join('')||'<p>Lectura continua</p>';
